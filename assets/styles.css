@@ -1,0 +1,190 @@
+/* 剪纸小能手的隐私政策与技术支持网页共用样式，沿用 App 的纸面与绿野配色。 */
+:root {
+  color-scheme: light;
+  --ink: #183d2e;
+  --accent-ink: #30694b;
+  --pear: #d9f478;
+  --mint: #dbf4ea;
+  --paper: #fbfcf5;
+  --border: #c8dfc9;
+  --edge: #7c9e58;
+  --reading-width: 45rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.65;
+}
+
+a { color: var(--accent-ink); }
+
+a:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 3px;
+}
+
+.shell {
+  width: min(100% - 2 * var(--gutter), 68rem);
+  margin-inline: auto;
+}
+
+.reading-column {
+  width: min(100% - 2 * var(--gutter), var(--reading-width));
+  margin-inline: auto;
+}
+
+/* 语言与页面导航使用逻辑方向属性，阿拉伯语由页面 dir 自动调整。 */
+.site-header {
+  border-block-end: 1px solid var(--border);
+  background: var(--paper);
+}
+
+.header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: 1.5rem;
+  row-gap: .65rem;
+  padding-block: .9rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  color: var(--ink);
+  font-size: 1.1rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.brand img {
+  flex: none;
+  border-radius: 24%;
+  border: 1px solid var(--border);
+}
+
+.page-nav,
+.locale-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem;
+}
+
+.page-nav a,
+.locale-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding-inline: .7rem;
+  border-radius: .6rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.page-nav a { font-weight: 650; }
+
+.page-nav a:hover,
+.locale-nav a:hover { background: var(--mint); }
+
+.page-nav a[aria-current="page"] { background: var(--pear); }
+
+.locale-nav {
+  padding-block: .4rem;
+  border-block-start: 1px solid var(--border);
+  font-size: .9rem;
+}
+
+.locale-nav a[aria-current="page"] {
+  background: var(--mint);
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: .19em;
+}
+
+/* 标题区使用一层薄荷色纸面，正文维持窄列以便阅读政策条款。 */
+.page-intro {
+  background: var(--mint);
+  border-block-end: 1px solid var(--border);
+}
+
+.page-intro .reading-column {
+  padding-block: clamp(2.1rem, 6vw, 4.2rem);
+}
+
+h1, h2, p { margin: 0; }
+
+h1 {
+  font-size: clamp(2.15rem, 7vw, 3.65rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(1.18rem, 3vw, 1.48rem);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.updated {
+  margin-block-start: .9rem;
+  color: var(--accent-ink);
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.intro-copy {
+  margin-block-start: .9rem;
+  max-inline-size: 63ch;
+  font-size: clamp(1rem, 2vw, 1.125rem);
+}
+
+.action-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+  margin-block-start: 1.25rem;
+}
+
+.action-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding: .45rem .9rem;
+  border: 1px solid var(--edge);
+  border-radius: .65rem;
+  background: var(--pear);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.action-link + .action-link { background: var(--paper); }
+.action-link:hover { text-decoration: underline; }
+
+.page-content { padding-block: .4rem clamp(2.5rem, 6vw, 5rem); }
+
+.page-content section { padding-block: clamp(1.3rem, 3.5vw, 1.9rem); }
+
+.page-content section + section { border-block-start: 1px solid var(--border); }
+
+.page-content p { margin-block-start: .55rem; }
+
+.page-content a, .intro-copy a {
+  text-underline-offset: .15em;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 36rem) {
+  .header-row { padding-block: .65rem .5rem; }
+  .page-nav { width: 100%; }
+}
